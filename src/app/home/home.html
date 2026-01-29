@@ -4,6 +4,8 @@
         <button class="primary" type="button">Search</button>
     </form>
     <section class="results">
-        <app-housing-location></app-housing-location>
+        @for (item of housingLocationList; track $index) {
+            <app-housing-location [housingLocation]="item"></app-housing-location>
+        }
     </section>
 </section>

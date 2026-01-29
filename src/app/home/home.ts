@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { HousingLocation } from "../housing-location/housing-location";
 import { HousingLocationInfo } from '../housing-location';
+import { HousingService } from '../housing';
 
 @Component({
   selector: 'app-home',
@@ -9,16 +10,14 @@ import { HousingLocationInfo } from '../housing-location';
   styleUrl: './home.scss',
 })
 export class Home {
-  readonly baseUrl = 'https://angular.dev/assets/images/tutorials/common';
+  housingLocationList: HousingLocationInfo[] = [];
+  housingService: HousingService = inject(HousingService);
   
-  housingLocation: HousingLocationInfo = {
-    id: 9999,
-    name: 'Test Home',
-    city: 'Test city',
-    state: 'ST',
-    photo: `${this.baseUrl}/example-house.jpg`,
-    availableUnits: 99,
-    wifi: true,
-    laundry: false,
+  constructor () {
+    this.housingLocationList = this.housingService.getAllHousingLocations();
   }
+
+  
+  // readonly baseUrl = 'https://angular.dev/assets/images/tutorials/common';
+  // housingLocationList: HousingLocationInfo[] = ;
 }
