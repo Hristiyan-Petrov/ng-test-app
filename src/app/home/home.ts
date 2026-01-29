@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { HousingLocation } from "../housing-location/housing-location";
 import { HousingLocationInfo } from '../housing-location';
 import { HousingService } from '../housing';
@@ -9,14 +9,14 @@ import { HousingService } from '../housing';
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class Home {
+export class Home implements OnInit {
+  private housingService: HousingService = inject(HousingService);
   housingLocationList: HousingLocationInfo[] = [];
-  housingService: HousingService = inject(HousingService);
-  
-  constructor () {
-    this.housingLocationList = this.housingService.getAllHousingLocations();
-  }
 
+  ngOnInit(): void {
+    this.housingLocationList = this.housingService.getAllHousingLocations();    
+  }
+  
   
   // readonly baseUrl = 'https://angular.dev/assets/images/tutorials/common';
   // housingLocationList: HousingLocationInfo[] = ;

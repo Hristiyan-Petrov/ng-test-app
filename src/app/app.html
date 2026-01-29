@@ -1,9 +1,12 @@
 <main>
-  <header class="brand-name">
-    <img src="logo.svg" alt="logo" aria-hidden="true" class="brand-logo">
-  </header>
+  <a [routerLink]="['/']">
+    <header class="brand-name">
+      <img src="logo.svg" alt="logo" aria-hidden="true" class="brand-logo">
+    </header>
+  </a>
 
   <section class="content">
-    <app-home></app-home>
+    <router-outlet></router-outlet>
+    <!-- <app-home></app-home> -->
   </section>
 </main>
