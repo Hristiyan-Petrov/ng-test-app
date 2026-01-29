@@ -8,8 +8,27 @@
             <li class="features-item">Does this location have Wi-Fi: {{housing?.wifi}}</li>
             <li class="features-item">Does this location have laundry: {{housing?.laundry}}</li>
         </ul>
+
+        <section class="application-form-wrapper">
+            <h2 class="section-heading">Apply now to live here</h2>
+            <form [formGroup]="applyForm" (submit)="submitApplication()" class="application-form">
+                <label for="first-name">First Name</label>
+                <input type="text" formControlName="firstName">
+
+                <label for="last-name">Last Name</label>
+                <input type="text" formControlName="lastName">
+
+                <label for="email">Email</label>
+                <input type="email" formControlName="email">
+
+                <button type="submit" class="primary">Apply now</button>
+            </form>
+        </section>
     </section>
+
     <section class="rigth-wrapper">
         <img class="image" [src]="housing?.photo" alt="Housing photo">
     </section>
+
+
 </section>

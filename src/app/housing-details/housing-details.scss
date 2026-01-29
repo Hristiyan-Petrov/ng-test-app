@@ -30,12 +30,49 @@
                 list-style: none;
             }
         }
+        
+        .application-form-wrapper {
+            margin-top: 20px;
+
+            .application-form {
+                display: flex;
+                flex-direction: column;
+                margin-top: 20px;
+
+                label {
+                    color: var(--secondary-color);
+                    font-weight: bold;
+                    text-transform: uppercase;
+                }
+
+                input {
+                    font-size: 16pt;
+                    margin-bottom: 15px;
+                    padding: 10px;
+                    width: 400px;
+                    border-top: none;
+                    border-right: none;
+                    border-left: none;
+                    border-bottom: solid 0.3px;
+                }
+
+                button {
+                    margin: 0 auto;
+                    cursor: pointer;
+                    transition: background-color 0.3s;
+                    &:hover {
+                        background-color: var(--secondary-color);
+                        border-color: var(--secondary-color);
+                    }
+                }
+            }
+        }
     }
 
     .rigth-wrapper {
         .image {
             border-radius: 20px;
-            height: 350px;
+            height: 500px;
             // width: 100%;
             object-fit: cover;
 
