@@ -1,0 +1,48 @@
+.housing-details {
+    display: flex;
+    justify-content: space-between;
+
+
+    .left-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .heading {
+            font-weight: bold;
+            font-size: 3rem;
+            
+        }
+        .location {
+            font-size: 1.5rem;
+            &::before {
+                content: url('../../../public/location-pin.svg') / '';
+            }
+        }
+        .about {
+            font-size: 1.5rem;
+            color: (var(--secondary-color));
+            font-weight: bold;
+
+        }
+        .features-list {
+            .features-item {
+                list-style: none;
+            }
+        }
+    }
+
+    .rigth-wrapper {
+        .image {
+            border-radius: 20px;
+            height: 350px;
+            // width: 100%;
+            object-fit: cover;
+
+            @media (max-width: 1024px) {
+                width: 100%;
+                height: 400px;
+            }
+        }
+    }
+}
