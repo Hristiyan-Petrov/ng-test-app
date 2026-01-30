@@ -118,6 +118,10 @@ export class HousingService {
     return this.housingLocationList.find(x => x.id === id);
   }
 
+  getFilteredLocationsByCity(input: string): HousingLocationInfo[] {
+    return this.housingLocationList.filter(x => x.city.toLowerCase().includes(input.toLowerCase()));
+  }
+
   submitApplication(firstName: string, lastName: string, email: string) {
     console.log(
       `Home application received: 

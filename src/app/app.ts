@@ -5,7 +5,7 @@ import { Home } from "./home/home";
 @Component({
   selector: 'app-root',
   imports: [
-    Home,
+    // Home,
     RouterOutlet,
     RouterLink,
 ],

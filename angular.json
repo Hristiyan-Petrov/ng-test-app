@@ -30,6 +30,11 @@
                 "input": "public"
               }
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "src/styles/base"
+              ]
+            },
             "styles": [
               "src/styles.scss"
             ]

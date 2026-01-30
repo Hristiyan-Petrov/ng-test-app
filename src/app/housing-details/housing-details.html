@@ -1,34 +1,35 @@
 <section class="housing-details">
     <section class="left-wrapper">
         <h1 class="heading">{{housing?.name}}</h1>
-        <p class="location">{{housing?.city}}, {{housing?.state}}</p>
-        <p class="about">About this housing location</p>
-        <ul class="features-list">
-            <li class="features-item">Units available: {{housing?.availableUnits}}</li>
-            <li class="features-item">Does this location have Wi-Fi: {{housing?.wifi}}</li>
-            <li class="features-item">Does this location have laundry: {{housing?.laundry}}</li>
-        </ul>
+        <section class="left-wrapper-info">
+            <p class="location">{{housing?.city}}, {{housing?.state}}</p>
+            <p class="about">About this housing location</p>
+            <ul class="features-list">
+                <li class="features-item">Units available: {{housing?.availableUnits}}</li>
+                <li class="features-item">Does this location have Wi-Fi: {{housing?.wifi}}</li>
+                <li class="features-item">Does this location have laundry: {{housing?.laundry}}</li>
+            </ul>
 
-        <section class="application-form-wrapper">
-            <h2 class="section-heading">Apply now to live here</h2>
-            <form [formGroup]="applyForm" (submit)="submitApplication()" class="application-form">
-                <label for="first-name">First Name</label>
-                <input type="text" formControlName="firstName">
+            <section class="application-form-wrapper">
+                <h2 class="section-heading">Apply now to live here</h2>
+                <form class="application-form" [formGroup]="applyForm" (submit)="submitApplicationDetails($event)" (keyup.shift)="enterClicked($event)" >
+                    <label for="first-name">First Name</label>
+                    <input id="first-name" type="text" formControlName="firstName">
 
-                <label for="last-name">Last Name</label>
-                <input type="text" formControlName="lastName">
+                    <label for="last-name">Last Name</label>
+                    <input id="last-name" type="text" formControlName="lastName">
 
-                <label for="email">Email</label>
-                <input type="email" formControlName="email">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" formControlName="email">
 
-                <button type="submit" class="primary">Apply now</button>
-            </form>
+                    <button type="submit" class="primary">Apply now</button>
+                </form>
+                <p>Form status: {{applyForm.status}}</p>
+            </section>
         </section>
     </section>
 
-    <section class="rigth-wrapper">
-        <img class="image" [src]="housing?.photo" alt="Housing photo">
-    </section>
-
-
+    <!-- <section class="rigth-wrapper"> -->
+    <img class="image" [src]="housing?.photo" alt="Housing photo">
+    <!-- </section> -->
 </section>

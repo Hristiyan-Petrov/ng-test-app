@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HousingLocationInfo } from '../housing-location';
 import { HousingService } from '../housing';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-housing-details',
@@ -15,11 +15,19 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 export class HousingDetails {
 
   // getHouseLocationById
-  route: ActivatedRoute = inject(ActivatedRoute);
-  housingService: HousingService = inject(HousingService);
+  private route: ActivatedRoute = inject(ActivatedRoute);
+  private housingService: HousingService = inject(HousingService);
 
   housingLocationId: number;
   housing: HousingLocationInfo | undefined;
+
+  private formBuilder = inject(FormBuilder);
+
+  // applyForm = this.formBuilder.group({
+  //   firstName: [''],
+  //   lastName: [''],
+  //   email: ['', Validators.email],
+  // });
   
   applyForm = new FormGroup({
     firstName: new FormControl(''),
@@ -32,11 +40,27 @@ export class HousingDetails {
     this.housing = this.housingService.getHouseLocationById(this.housingLocationId);
   }
 
-  submitApplication() {
-    this.housingService.submitApplication(
-      this.applyForm.value.firstName ?? '',
-      this.applyForm.value.lastName ?? '',
-      this.applyForm.value.email ?? ''
-    );
+  submitApplicationDetails(e: SubmitEvent) {
+    console.log(e);
+    
+    if (this.applyForm.status === 'VALID') {
+      this.housingService.submitApplication(
+        this.applyForm.value.firstName ?? '',
+        this.applyForm.value.lastName ?? '',
+        this.applyForm.value.email ?? ''
+      );
+    }
+
+    // const snapshot = this.route.snapshot
+    // console.log({
+    //   url: snapshot.url, 
+    //   params: snapshot.params,
+    //   queryParams: snapshot.queryParams, // Query parameters
+    // });
+  }
+
+  enterClicked(e: Event) {
+    console.log('shift clicked!');
+    
   }
 }

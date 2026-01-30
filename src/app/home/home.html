@@ -1,11 +1,13 @@
 <section>
     <form>
-        <input type="text" placeholder="Filter by city">
-        <button class="primary" type="button">Search</button>
+        <input type="text" placeholder="Filter by city" #inputFilter>
+        <button class="primary" type="button" (click)="filterResults(inputFilter.value)">Search</button>
     </form>
     <section class="results">
-        @for (item of housingLocationList; track $index) {
+        @for (item of filteredLocationsList; track item) {
             <app-housing-location [housingLocation]="item"></app-housing-location>
+        } @empty { 
+            <p>No results</p>
         }
     </section>
 </section>

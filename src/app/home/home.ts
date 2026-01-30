@@ -12,9 +12,24 @@ import { HousingService } from '../housing';
 export class Home implements OnInit {
   private housingService: HousingService = inject(HousingService);
   housingLocationList: HousingLocationInfo[] = [];
+  filteredLocationsList: HousingLocationInfo[] = []; 
+
+  constructor() {
+
+  }
 
   ngOnInit(): void {
     this.housingLocationList = this.housingService.getAllHousingLocations();    
+    this.filteredLocationsList = this.housingLocationList;
+  }
+
+  filterResults(filteringValue: string) {
+    if (!filteringValue) {
+      this.filteredLocationsList = this.housingLocationList;
+      return;
+    }
+    
+    this.filteredLocationsList = this.housingService.getFilteredLocationsByCity(filteringValue);
   }
   
   
