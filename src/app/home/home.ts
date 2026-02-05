@@ -1,7 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
 import { HousingLocation } from "../housing-location/housing-location";
 import { HousingLocationInfo } from '../housing-location';
-import { HousingService } from '../housing';
+import { HousingService } from '../housing.service';
 
 @Component({
   selector: 'app-home',
@@ -11,16 +11,25 @@ import { HousingService } from '../housing';
 })
 export class Home implements OnInit {
   private housingService: HousingService = inject(HousingService);
-  housingLocationList: HousingLocationInfo[] = [];
-  filteredLocationsList: HousingLocationInfo[] = []; 
+  private changeDetectorRef = inject(ChangeDetectorRef);
+  protected housingLocationList = signal<HousingLocationInfo[]>([]);
+  protected filteredLocationsList = signal<HousingLocationInfo[]>([]);
 
   constructor() {
 
   }
 
   ngOnInit(): void {
-    this.housingLocationList = this.housingService.getAllHousingLocations();    
-    this.filteredLocationsList = this.housingLocationList;
+    // this.housingLocationList = this.housingService.getAllHousingLocations();    
+    this.housingService
+      .getAllHousingLocations()
+      .then((data: HousingLocationInfo[]) => {
+        this.housingLocationList.set(data);
+        this.filteredLocationsList.set(data);
+        // this.changeDetectorRef.markForCheck();
+      })
+
+    // this.filteredLocationsList = this.housingLocationList;
   }
 
   filterResults(filteringValue: string) {
@@ -28,11 +37,19 @@ export class Home implements OnInit {
       this.filteredLocationsList = this.housingLocationList;
       return;
     }
-    
-    this.filteredLocationsList = this.housingService.getFilteredLocationsByCity(filteringValue);
+
+    this.housingService
+      .getFilteredLocationsByCity(filteringValue)
+      .then((data: HousingLocationInfo[]) => {
+        this.filteredLocationsList.set(data);
+        // this.changeDetectorRef.markForCheck();
+      });
+
+
+    // this.filteredLocationsList = this.housingService.getFilteredLocationsByCity(filteringValue);
   }
-  
-  
+
+
   // readonly baseUrl = 'https://angular.dev/assets/images/tutorials/common';
   // housingLocationList: HousingLocationInfo[] = ;
 }

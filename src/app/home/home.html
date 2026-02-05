@@ -4,7 +4,7 @@
         <button class="primary" type="button" (click)="filterResults(inputFilter.value)">Search</button>
     </form>
     <section class="results">
-        @for (item of filteredLocationsList; track item) {
+        @for (item of filteredLocationsList(); track item) {
             <app-housing-location [housingLocation]="item"></app-housing-location>
         } @empty { 
             <p>No results</p>

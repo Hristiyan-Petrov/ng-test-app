@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HousingLocationInfo } from '../housing-location';
-import { HousingService } from '../housing';
+import { HousingService } from '../housing.service';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
@@ -19,7 +19,7 @@ export class HousingDetails {
   private housingService: HousingService = inject(HousingService);
 
   housingLocationId: number;
-  housing: HousingLocationInfo | undefined;
+  protected housing = signal<HousingLocationInfo | undefined>(undefined);
 
   private formBuilder = inject(FormBuilder);
 
@@ -28,7 +28,7 @@ export class HousingDetails {
   //   lastName: [''],
   //   email: ['', Validators.email],
   // });
-  
+
   applyForm = new FormGroup({
     firstName: new FormControl(''),
     lastName: new FormControl(''),
@@ -37,12 +37,15 @@ export class HousingDetails {
 
   constructor() {
     this.housingLocationId = Number(this.route.snapshot.params['id']);
-    this.housing = this.housingService.getHouseLocationById(this.housingLocationId);
+    // this.housing = this.housingService.getHouseLocationById(this.housingLocationId);
+    this.housingService
+      .getHouseLocationById(this.housingLocationId)
+      .then((data: HousingLocationInfo | undefined) => this.housing.set(data));
   }
 
   submitApplicationDetails(e: SubmitEvent) {
     console.log(e);
-    
+
     if (this.applyForm.status === 'VALID') {
       this.housingService.submitApplication(
         this.applyForm.value.firstName ?? '',
@@ -61,6 +64,6 @@ export class HousingDetails {
 
   enterClicked(e: Event) {
     console.log('shift clicked!');
-    
+
   }
 }
