@@ -12,6 +12,15 @@
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss"
+        },
+         "@schematics/angular:service": {
+          "type": "service"
+        },
+        "@schematics/angular:directive": {
+          "type": "directive"
+        },
+        "@schematics/angular:pipe": {
+          "type": "pipe"
         }
       },
       "root": "",
