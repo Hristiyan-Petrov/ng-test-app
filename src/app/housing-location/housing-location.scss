@@ -1,7 +1,14 @@
 .listing {
-  background: var(--accent-color);
+  background-color: var(--accent-color);
   border-radius: 30px;
   padding-bottom: 30px;
+  transition: background-color 0.3s, transform 0.3s;
+
+  &:hover {
+    background-color: #cbc8fc;
+    transform: scale(1.005);
+    cursor: pointer;
+  }
 }
 .listing-heading {
   color: var(--primary-color);
