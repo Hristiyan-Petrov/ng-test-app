@@ -1,13 +1,20 @@
 <section>
-    <form>
+    <form (submit)="filterResults($event, inputFilter.value)">
         <input type="text" placeholder="Filter by city" #inputFilter>
-        <button class="primary" type="button" (click)="filterResults(inputFilter.value)">Search</button>
+        <button class="primary" type="submit">Search</button>
     </form>
-    <section class="results">
-        @for (item of filteredLocationsList(); track item) {
-            <app-housing-location [housingLocation]="item"></app-housing-location>
-        } @empty { 
-            <p>No results</p>
-        }
-    </section>
+    @if (isFiltering()) {
+        <section class="loading">
+            <span>Filtering</span>
+            <app-loading-dots class="loading-dots"></app-loading-dots>
+        </section>
+    } @else {
+        <section class="results">
+            @for (item of filteredLocationsList(); track item) {
+                <app-housing-location [housingLocation]="item"></app-housing-location>
+            } @empty { 
+                <app-loading-dots class="loading-dots"></app-loading-dots>
+            }
+        </section>
+        } 
 </section>

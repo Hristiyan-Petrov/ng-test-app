@@ -5,6 +5,10 @@
   grid-template-columns: repeat(auto-fill, minmax(400px, 400px));
   margin-top: 50px;
   justify-content: space-around;
+
+  .loading-dots {
+    margin: 0 auto;
+  }
 }
 input[type="text"] {
   border: solid 1px var(--primary-color);
@@ -20,6 +24,13 @@ button {
   background: var(--primary-color);
   color: white;
   border-radius: 8px;
+}
+.loading {
+  padding: 30px;
+
+  .loading-dots {
+    margin-left: 6px;
+  }
 }
 @media (min-width: 500px) and (max-width: 768px) {
   .results {

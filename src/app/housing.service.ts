@@ -30,14 +30,8 @@ export class HousingService {
     return this.http.get<HousingLocationInfo[]>(`${this.url}?id=${id}`);
   }
 
-  async getFilteredLocationsByCity(input: string): Promise<HousingLocationInfo[]> {
-    const data = await fetch(`${this.url}?q=${input}`);
-    if (!data.ok) return [];
-    return await data.json() ?? [];
-
-
-
-    // return this.housingLocationList.filter(x => x.name.toLowerCase().includes(input.toLowerCase()));
+  getFilteredLocations(input: string): Observable<HousingLocationInfo[]> {
+    return this.http.get<HousingLocationInfo[]>(`${this.url}?q=${input}`)
   }
 
   submitApplication(firstName: string, lastName: string, email: string) {
