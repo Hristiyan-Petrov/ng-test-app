@@ -1,18 +1,57 @@
 <section class="housing-details">
+
+    @if (housingState().loading) {
+    <div class="skeleton-wrapper">
+        <div class="left-wrapper">
+            <div class="left-wrapper-info">
+                <div class="skeleton-block skeleton-title"></div>
+                <div class="skeleton-block skeleton-line"></div>
+                <div class="skeleton-block skeleton-line" style="width: 150px;"></div>
+                <div class="skeleton-block skeleton-line" style="width: 250px; margin-top: 20px;"></div>
+            </div>
+        </div>
+        <div class="skeleton-block skeleton-img"></div>
+    </div>
+    }
+
+    @else if (housingState().error) {
+
+    <!-- @if (housingState().error == '404') {
+        <p class="not-found">Location not found.</p>
+        }
+
+        @else { -->
+    <section class="error-container">
+        <div class="error-content">
+            <div class="error-icon">⚠️</div>
+            <h2>Oops! Something went wrong</h2>
+            <p>We couldn't load the housing details.</p>
+            <p>{{housingState().error}}</p>
+            <button (click)="reloadDetails()">Try Again</button>
+        </div>
+    </section>
+    <!-- } -->
+    }
+
+    @else if (housingState().value; as housing) {
     <section class="left-wrapper">
-        <h1 class="heading">{{housing()?.name}}</h1>
+        
+        <button (click)="reloadDetails()">Try Again</button>
+
+        <h1 class="heading">{{housing.name}}</h1>
         <section class="left-wrapper-info">
-            <p class="location">{{housing()?.city}}, {{housing()?.state}}</p>
+            <p class="location">{{housing.city}}, {{housing.state}}</p>
             <p class="about">About this housing location</p>
             <ul class="features-list">
-                <li class="features-item">Units available: {{housing()?.availableUnits}}</li>
-                <li class="features-item">Does this location have Wi-Fi: {{housing()?.wifi}}</li>
-                <li class="features-item">Does this location have laundry: {{housing()?.laundry}}</li>
+                <li class="features-item">Units available: {{housing.availableUnits}}</li>
+                <li class="features-item">Does this location have Wi-Fi: {{housing.wifi}}</li>
+                <li class="features-item">Does this location have laundry: {{housing.laundry}}</li>
             </ul>
 
             <section class="application-form-wrapper">
                 <h2 class="section-heading">Apply now to live here</h2>
-                <form class="application-form" [formGroup]="applyForm" (submit)="submitApplicationDetails($event)" (keyup.shift)="enterClicked($event)" >
+                <form class="application-form" [formGroup]="applyForm" (submit)="submitApplicationDetails($event)"
+                    (keyup.shift)="enterClicked($event)">
                     <label for="first-name">First Name</label>
                     <input id="first-name" type="text" formControlName="firstName">
 
@@ -30,6 +69,9 @@
     </section>
 
     <!-- <section class="rigth-wrapper"> -->
-    <img class="image" [src]="housing()?.photo" alt="Housing photo">
+    <img class="image" [src]="housing.photo" alt="Housing photo">
     <!-- </section> -->
+
+    }
+
 </section>

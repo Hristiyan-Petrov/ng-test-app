@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { HousingLocationInfo } from '../housing-location';
+import { HousingLocationInfo } from '../models/housing-location';
 import { RouterLink } from "@angular/router";
 
 @Component({
