@@ -1,3 +1,5 @@
+@use 'variables' as vars;
+
 .results {
   display: grid;
   column-gap: 14px;
@@ -10,14 +12,38 @@
     margin: 0 auto;
   }
 }
+
+.input-container {
+  @media (max-width: vars.$tablet) {
+    text-align: center;
+  }
+}
+
+.input-wrap {
+  position: relative;
+  display: inline-block;
+
+  .clear-btn {
+    position: absolute;
+    right: 10px;
+    border: none;
+    background: transparent;
+    font-size: 1.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--primary-color);
+  }
+}
+
 input[type="text"] {
   border: solid 1px var(--primary-color);
   padding: 10px;
   border-radius: 8px;
   margin-right: 4px;
   display: inline-block;
-  width: 30%;
 }
+
 button {
   padding: 10px;
   border: solid 1px var(--primary-color);
@@ -25,6 +51,7 @@ button {
   color: white;
   border-radius: 8px;
 }
+
 .loading {
   padding: 30px;
 
@@ -32,16 +59,19 @@ button {
     margin-left: 6px;
   }
 }
+
 @media (min-width: 500px) and (max-width: 768px) {
   .results {
-      grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
+
   input[type="text"] {
-      width: 70%;
-  }   
+    width: 70%;
+  }
 }
+
 @media (max-width: 499px) {
   .results {
-      grid-template-columns: 1fr;
-  }    
+    grid-template-columns: 1fr;
+  }
 }

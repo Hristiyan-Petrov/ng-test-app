@@ -1,24 +1,31 @@
-import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { HousingLocation } from "../housing-location/housing-location";
 import { HousingLocationInfo } from '../models/housing-location';
 import { HousingService } from '../housing.service';
-import { finalize } from 'rxjs';
+import { debounceTime, distinctUntilChanged, finalize, of, switchMap, tap } from 'rxjs';
 import { LoadingDots } from "../shared/ui/loading-dots/loading-dots";
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-home',
-    imports: [HousingLocation, LoadingDots],
+    imports: [HousingLocation, LoadingDots, ReactiveFormsModule],
     templateUrl: './home.html',
     styleUrl: './home.scss',
 })
 export class Home implements OnInit {
     private housingService: HousingService = inject(HousingService);
-    private changeDetectorRef = inject(ChangeDetectorRef);
+    // private changeDetectorRef = inject(ChangeDetectorRef);
     protected housingLocationList = signal<HousingLocationInfo[]>([]);
     protected filteredLocationsList = signal<HousingLocationInfo[]>([]);
 
     protected isFiltering = signal(false);
     protected lastFilteringValue: string = '';
+
+    protected filterControl = new FormControl('');
+
+    private destroyRef: DestroyRef = inject(DestroyRef);
 
     constructor() {
 
@@ -33,6 +40,10 @@ export class Home implements OnInit {
         //     this.filteredLocationsList.set(data);
         //     // this.changeDetectorRef.markForCheck();
         //   });
+        // this.filteredLocationsList = this.housingLocationList;
+
+
+
 
         this.housingService
             .getAllHousingLocations()
@@ -45,7 +56,34 @@ export class Home implements OnInit {
                 complete: () => console.log('getAllHousingLocations subcription completed!')
             });
 
-        // this.filteredLocationsList = this.housingLocationList;
+
+        this.filterControl.valueChanges.pipe(
+            debounceTime(700),
+            distinctUntilChanged(),
+            tap(() => this.isFiltering.set(true)),
+            switchMap((value) => {
+                if (!value?.trim()) {
+                    return of(this.housingLocationList());
+                }
+                return this.housingService
+                    .getFilteredLocations(value)
+                    .pipe(
+                        finalize(() => this.isFiltering.set(false))
+                    )
+            }),
+            takeUntilDestroyed(this.destroyRef)
+        )
+            .subscribe({
+                next: (data) => {
+                    this.filteredLocationsList.set(data)
+                    this.isFiltering.set(false);
+                },
+                error: (err) => {
+                    console.log('Error from home filter: ', err);
+                    this.isFiltering.set(false);
+                }
+            });
+
     }
 
     filterResults(e: SubmitEvent, filteringValue: string) {
