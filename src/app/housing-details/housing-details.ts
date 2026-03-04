@@ -6,11 +6,13 @@ import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } 
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, catchError, map, of, startWith, switchMap } from 'rxjs';
 import { LoadableState } from '../models/loadableState';
+import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
     selector: 'app-housing-details',
     imports: [
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        NgTemplateOutlet
     ],
     templateUrl: './housing-details.html',
     styleUrl: './housing-details.scss',
@@ -60,10 +62,22 @@ export class HousingDetails {
     //   email: ['', Validators.email],
     // });
     protected applyForm = new FormGroup({
-        firstName: new FormControl(''),
+        firstName: new FormControl('', [
+            Validators.required,
+            Validators.minLength(4)
+        ]),
         lastName: new FormControl(''),
-        email: new FormControl(''),
-    });
+        email: new FormControl('', [
+            Validators.required,
+            Validators.email
+        ]),
+    },
+        { updateOn: 'submit' }
+    );
+
+    protected get firstName() {
+        return this.applyForm.get('firstName');
+    }
 
 
 
@@ -92,7 +106,12 @@ export class HousingDetails {
     submitApplicationDetails(e: SubmitEvent) {
         console.log(e);
 
-        if (this.applyForm.status === 'VALID') {
+        if (this.applyForm.invalid) {
+            this.applyForm.markAllAsTouched();
+            return;
+        }
+
+        if (this.applyForm.valid) {
             this.housingService.submitApplication(
                 this.applyForm.value.firstName ?? '',
                 this.applyForm.value.lastName ?? '',
@@ -108,7 +127,7 @@ export class HousingDetails {
         // });
     }
 
-    enterClicked(e: Event) {
+    shiftClicked(e: Event) {
         console.log('shift clicked!');
     }
 

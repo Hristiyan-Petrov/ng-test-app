@@ -138,9 +138,21 @@
                     border-left: none;
                     border-bottom: solid 0.3px;
 
+                    &.ng-invalid {
+                        // color: var(--error-color);
+                    }
+
                     @media (min-width: vars.$tablet) {
                         width: 400px;
                     }
+                }
+
+                .invalid-form-input {
+                    border-color: #e74c3c;
+                    background-color: #fdf2f2;
+                    padding: 5px;
+                    margin-bottom: 10px;
+                    width: 400px;
                 }
 
                 button {

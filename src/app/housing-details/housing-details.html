@@ -35,7 +35,7 @@
 
     @else if (housingState().value; as housing) {
     <section class="left-wrapper">
-        
+
         <button (click)="reloadDetails()">Try Again</button>
 
         <h1 class="heading">{{housing.name}}</h1>
@@ -51,15 +51,21 @@
             <section class="application-form-wrapper">
                 <h2 class="section-heading">Apply now to live here</h2>
                 <form class="application-form" [formGroup]="applyForm" (submit)="submitApplicationDetails($event)"
-                    (keyup.shift)="enterClicked($event)">
+                    (keyup.shift)="shiftClicked($event)">
                     <label for="first-name">First Name</label>
                     <input id="first-name" type="text" formControlName="firstName">
+                    @if (applyForm.controls.firstName.invalid && applyForm.controls.firstName.touched) {
+                        <ng-container [ngTemplateOutlet]="invalidFormField"></ng-container>
+                    }
 
                     <label for="last-name">Last Name</label>
                     <input id="last-name" type="text" formControlName="lastName">
 
                     <label for="email">Email</label>
                     <input id="email" type="email" formControlName="email">
+                    @if (applyForm.controls.email.invalid && applyForm.controls.email.touched) {
+                        <ng-container [ngTemplateOutlet]="invalidFormField"></ng-container>
+                    }
 
                     <button type="submit" class="primary">Apply now</button>
                 </form>
@@ -75,3 +81,9 @@
     }
 
 </section>
+
+<ng-template #invalidFormField>
+    <section class="invalid-form-input">
+        Field is invalid.
+    </section>
+</ng-template>
