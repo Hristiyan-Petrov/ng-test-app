@@ -1,0 +1,39 @@
+h2 {
+    text-align: center;
+    margin: 1rem;
+}
+
+.results {
+    max-width: 600px;
+    margin: 0 auto;
+
+    .location-item {
+        margin: 10px;
+    }
+
+    .empty-list-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .message {
+        }
+
+        .cta {
+            margin-top: 5rem;
+            text-decoration: none;
+            padding: 10px;
+            border: solid 1px var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+
+            &:hover {
+                background-color: var(--secondary-color);
+                border-color: var(--secondary-color);
+            }
+        }
+    }
+}

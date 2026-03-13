@@ -7,10 +7,11 @@ import { LoadingDots } from "../shared/ui/loading-dots/loading-dots";
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AsyncPipe } from '@angular/common';
+import { RouterLink } from "@angular/router";
 
 @Component({
     selector: 'app-home',
-    imports: [HousingLocation, LoadingDots, ReactiveFormsModule],
+    imports: [HousingLocation, LoadingDots, ReactiveFormsModule, RouterLink],
     templateUrl: './home.html',
     styleUrl: './home.scss',
 })

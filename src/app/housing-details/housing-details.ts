@@ -1,9 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HousingLocationInfo } from '../models/housing-location';
 import { HousingService } from '../housing.service';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, catchError, map, of, startWith, switchMap } from 'rxjs';
 import { LoadableState } from '../models/loadableState';
 import { NgTemplateOutlet } from '@angular/common';
@@ -21,30 +21,67 @@ export class HousingDetails {
 
     private route: ActivatedRoute = inject(ActivatedRoute);
     private housingService: HousingService = inject(HousingService);
-    private housingLocationId = Number(this.route.snapshot.params['id']);
+    // private housingLocationId = Number(this.route.snapshot.params['id']);
+
+    // protected id = input();
+    // private housingLocationId: number = Number(this.id());
+
+    private routeParams = toSignal(
+        this.route.paramMap,
+        { requireSync: true } // this Observable must emit synchronously during subscription
+    );
+    protected id = computed(() => Number(this.routeParams().get('id')))
+
+    protected isSaved = computed(() => {
+        const id = this.id();
+        if (!Number.isFinite(id) || id < 0) return false;
+        return this.housingService.checkIfFavorite(id);
+    });
+
+    protected toggleFavorite() {
+        const id = this.id();
+        if (!Number.isFinite(id) || id < 0) return;
+
+        if (!this.isSaved()) {
+            this.housingService.addToFavorites(id);
+        } else {
+            this.housingService.removeFromFavorites(id);
+        }
+    }
 
     private retryTrigger$ = new BehaviorSubject<void>(undefined);
 
     // protected housing = signal<HousingLocationInfo | undefined>(undefined);
     private housingState$ = this.retryTrigger$.pipe(
-        switchMap(() => this.housingService.getHouseLocationById(this.housingLocationId)
-            .pipe(
-                map((data) => ({
-                    value: data[0],
-                    loading: false,
-                    error: null
-                })),
-                startWith({
-                    value: null,
-                    loading: true,
-                    error: null
-                }),
-                catchError((err) => of({
+        switchMap(() => {
+            const id = this.id();
+            if (!Number.isFinite(id) || id < 0) {
+                return of({
                     value: null,
                     loading: false,
-                    error: err.status
-                }))
-            ))
+                    error: 'invalid-id'
+                });
+            }
+
+            return this.housingService.getHouseLocationById(id)
+                .pipe(
+                    map((data) => ({
+                        value: data[0],
+                        loading: false,
+                        error: null
+                    })),
+                    startWith({
+                        value: null,
+                        loading: true,
+                        error: null
+                    }),
+                    catchError((err) => of({
+                        value: null,
+                        loading: false,
+                        error: err.status
+                    }))
+                );
+        })
     );
 
 

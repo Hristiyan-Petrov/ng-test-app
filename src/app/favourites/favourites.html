@@ -1,0 +1,11 @@
+<h2>{{title()}}</h2>
+<section class="results">
+    @for (item of housingList(); track item) {
+    <app-housing-location [housingLocation]="item" class="location-item"></app-housing-location>
+    } @empty {
+        <section class="empty-list-wrapper">
+            <p class="message">You haven't saved any housing yet!</p>
+            <a routerLink="/" class="cta">Book Now</a>
+        </section>
+    }
+</section>

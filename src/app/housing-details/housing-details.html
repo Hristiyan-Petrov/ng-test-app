@@ -36,9 +36,18 @@
     @else if (housingState().value; as housing) {
     <section class="left-wrapper">
 
-        <button (click)="reloadDetails()">Try Again</button>
+        <button class="primary try-again-button" (click)="reloadDetails()">Try Again</button>
 
         <h1 class="heading">{{housing.name}}</h1>
+        <section class="add-to-favorites-wrapper">
+            <button 
+                class="favorites-button primary"
+                [class.is-saved]="isSaved()"
+                (click)="toggleFavorite()"
+            >
+                {{isSaved() ? 'Remove' : 'Save'}}
+            </button>
+        </section>
         <section class="left-wrapper-info">
             <p class="location">{{housing.city}}, {{housing.state}}</p>
             <p class="about">About this housing location</p>

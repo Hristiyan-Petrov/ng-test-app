@@ -87,10 +87,44 @@
             padding: 30px;
         }
 
+        .try-again-button {
+            width: 100px;
+        }
+
         .heading {
             font-weight: bold;
             font-size: 3rem;
+        }
 
+        .add-to-favorites-wrapper {
+            .favorites-button {
+                width: 100px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                padding: 5px 10px;
+
+                &::before {
+                    content: "";
+                    width: 20px;
+                    height: 20px;
+                    display: inline-block;
+                    background: url('../../../public/add-to-favorites.svg') center/contain no-repeat;
+                    // content: url('../../../public/add-to-favorites.svg');
+                }
+
+                &.is-saved {
+                    &::before {
+                        content: "";
+                        width: 20px;
+                        height: 20px;
+                        display: inline-block;
+                        background: url('../../../public/remove-from-favorites.svg') center/contain no-repeat;
+                        // content: url('../../../public/remove-from-favorites.svg');
+                    }
+                }
+            }
         }
 
         .location {
