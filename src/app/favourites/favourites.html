@@ -1,11 +1,36 @@
 <h2>{{title()}}</h2>
-<section class="results">
-    @for (item of housingList(); track item) {
-    <app-housing-location [housingLocation]="item" class="location-item"></app-housing-location>
-    } @empty {
-        <section class="empty-list-wrapper">
-            <p class="message">You haven't saved any housing yet!</p>
-            <a routerLink="/" class="cta">Book Now</a>
-        </section>
-    }
+
+<section class="favorites-controls">
+    <div class="search">
+        <label for="favorites-search">Search</label>
+        <input id="favorites-search" type="text" placeholder="Name, city, or state" [formControl]="searchControl">
+    </div>
+    <div class="sort">
+        <label for="favorites-sort">Sort</label>
+        <select id="favorites-sort" [formControl]="sortControl">
+            <option value="name-asc">Name (A-Z)</option>
+            <option value="name-desc">Name (Z-A)</option>
+            <option value="city-asc">City (A-Z)</option>
+            <option value="units-desc">Units (High to Low)</option>
+            <option value="units-asc">Units (Low to High)</option>
+        </select>
+    </div>
+    <p class="count">Showing {{filteredHousingList().length}} of {{housingList().length}}</p>
 </section>
+
+@if (housingList().length === 0) {
+    <section class="empty-list-wrapper">
+        <p class="message">You haven't saved any housing yet!</p>
+        <a routerLink="/" class="cta">Book Now</a>
+    </section>
+} @else {
+    <section class="results">
+        @for (item of filteredHousingList(); track item.id) {
+        <app-housing-location [housingLocation]="item" class="location-item"></app-housing-location>
+        } @empty {
+            <section class="empty-list-wrapper compact">
+                <p class="message">No matches. Try a different search.</p>
+            </section>
+        }
+    </section>
+}
